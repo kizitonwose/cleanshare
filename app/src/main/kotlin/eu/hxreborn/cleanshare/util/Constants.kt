@@ -11,6 +11,7 @@ internal const val PREF_KEY_SCREENSHOT_PATTERN = "screenshot_pattern"
 internal const val PREF_KEY_SHOW_DELETION_TOAST = "show_deletion_toast"
 internal const val PREF_KEY_APP_FILTER_MODE = "app_filter_mode"
 internal const val PREF_KEY_FILTERED_APPS = "filtered_apps"
+internal const val PREF_KEY_PIN_ORDER_ENABLED = "pin_order_enabled"
 internal const val PREF_KEY_THEME_MODE = "theme_mode"
 internal const val PREF_KEY_DYNAMIC_COLOR = "dynamic_color"
 

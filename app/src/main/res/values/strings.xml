@@ -20,6 +20,8 @@
     <string name="pref_hide_direct_share_summary">Removes suggested contacts and chats</string>
     <string name="pref_hide_quick_share_title">Hide Quick Share</string>
     <string name="pref_hide_quick_share_summary">Removes Google Quick Share from the app list</string>
+    <string name="pref_pin_order_title">Custom pin order</string>
+    <string name="pref_pin_order_summary">Adds a long-press option in the share sheet to reorder pinned apps</string>
     <string name="pref_app_filter_title">Filter apps</string>
     <string name="pref_app_filter_summary_off">Choose which apps the share sheet lists</string>
     <plurals name="pref_app_filter_summary_block">

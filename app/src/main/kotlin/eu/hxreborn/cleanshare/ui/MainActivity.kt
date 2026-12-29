@@ -85,6 +85,7 @@ class MainActivity : ComponentActivity() {
                                                 onDeletionDelayChange = viewModel::setDeletionDelayMs,
                                                 onShowDeletionToastChange = viewModel::setShowDeletionToast,
                                                 onScreenshotPatternChange = viewModel::setScreenshotPattern,
+                                                onPinOrderEnabledChange = viewModel::setPinOrderEnabled,
                                                 onAppFilterClick = { backStack.add(Screen.AppFilter) },
                                                 onThemeModeChange = viewModel::setThemeMode,
                                                 onDynamicColorChange = viewModel::setDynamicColor,

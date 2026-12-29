@@ -18,6 +18,7 @@ data class SettingsUiState(
     val isRootAvailable: Boolean?,
     val appFilterMode: AppFilterMode,
     val filteredApps: Set<String>,
+    val pinOrderEnabled: Boolean,
     val themeMode: ThemeMode,
     val dynamicColor: Boolean,
 )

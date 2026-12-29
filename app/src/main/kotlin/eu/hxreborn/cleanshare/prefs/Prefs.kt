@@ -11,6 +11,7 @@ import eu.hxreborn.cleanshare.util.PREF_KEY_DYNAMIC_COLOR
 import eu.hxreborn.cleanshare.util.PREF_KEY_FILTERED_APPS
 import eu.hxreborn.cleanshare.util.PREF_KEY_HIDE_DIRECT_SHARE
 import eu.hxreborn.cleanshare.util.PREF_KEY_HIDE_QUICK_SHARE
+import eu.hxreborn.cleanshare.util.PREF_KEY_PIN_ORDER_ENABLED
 import eu.hxreborn.cleanshare.util.PREF_KEY_SCREENSHOT_PATTERN
 import eu.hxreborn.cleanshare.util.PREF_KEY_SHOW_DELETION_TOAST
 import eu.hxreborn.cleanshare.util.PREF_KEY_THEME_MODE
@@ -54,6 +55,8 @@ object Prefs {
 
     val FILTERED_APPS = StringSetPref(PREF_KEY_FILTERED_APPS, emptySet())
 
+    val PIN_ORDER_ENABLED = BoolPref(PREF_KEY_PIN_ORDER_ENABLED, false)
+
     val THEME_MODE = EnumPref(PREF_KEY_THEME_MODE, ThemeMode.SYSTEM, ThemeMode::fromKey, { it.key })
 
     val DYNAMIC_COLOR = BoolPref(PREF_KEY_DYNAMIC_COLOR, true)
@@ -70,6 +73,7 @@ object Prefs {
             SHOW_DELETION_TOAST,
             APP_FILTER_MODE,
             FILTERED_APPS,
+            PIN_ORDER_ENABLED,
             THEME_MODE,
             DYNAMIC_COLOR,
         )

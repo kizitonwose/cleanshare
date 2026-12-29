@@ -20,6 +20,7 @@ data class AppPrefs(
     val screenshotPattern: String,
     val appFilterMode: AppFilterMode,
     val filteredApps: Set<String>,
+    val pinOrderEnabled: Boolean,
     val themeMode: ThemeMode,
     val dynamicColor: Boolean,
 )
@@ -65,6 +66,7 @@ class PrefsRepository(
             screenshotPattern = read(Prefs.SCREENSHOT_PATTERN),
             appFilterMode = read(Prefs.APP_FILTER_MODE),
             filteredApps = read(Prefs.FILTERED_APPS),
+            pinOrderEnabled = read(Prefs.PIN_ORDER_ENABLED),
             themeMode = read(Prefs.THEME_MODE),
             dynamicColor = read(Prefs.DYNAMIC_COLOR),
         )

@@ -67,6 +67,7 @@ class SettingsViewModel(
         isRootAvailable = root,
         appFilterMode = app.appFilterMode,
         filteredApps = app.filteredApps,
+        pinOrderEnabled = app.pinOrderEnabled,
         themeMode = app.themeMode,
         dynamicColor = app.dynamicColor,
     )
@@ -90,6 +91,8 @@ class SettingsViewModel(
     fun setAppFilterMode(mode: AppFilterMode) = prefs.save(Prefs.APP_FILTER_MODE, mode)
 
     fun setFilteredApps(packages: Set<String>) = prefs.save(Prefs.FILTERED_APPS, packages)
+
+    fun setPinOrderEnabled(enabled: Boolean) = prefs.save(Prefs.PIN_ORDER_ENABLED, enabled)
 
     fun setThemeMode(mode: ThemeMode) = prefs.save(Prefs.THEME_MODE, mode)
 

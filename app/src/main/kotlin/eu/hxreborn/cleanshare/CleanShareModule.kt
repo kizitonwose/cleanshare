@@ -17,6 +17,8 @@ import eu.hxreborn.cleanshare.hook.hideDirectShare
 import eu.hxreborn.cleanshare.hook.hideQuickShare
 import eu.hxreborn.cleanshare.hook.isAppFiltered
 import eu.hxreborn.cleanshare.hook.loadHookPrefs
+import eu.hxreborn.cleanshare.hook.pinning.PinOrderHooks
+import eu.hxreborn.cleanshare.hook.pinning.PinStore
 import eu.hxreborn.cleanshare.hook.refreshCrossUserPrefs
 import eu.hxreborn.cleanshare.util.PREFS_FILE_NAME
 import eu.hxreborn.cleanshare.util.QUICK_SHARE_ACTIVITY
@@ -112,6 +114,9 @@ class CleanShareModule : XposedModule() {
                 hookServiceTargetRowCountFallback(param.classLoader)
                 hookScreenshotDelete(param.classLoader)
                 hookTargetFilter(param.classLoader)
+                if (param.packageName == INTENT_RESOLVER_PKG) {
+                    PinOrderHooks.install(this, param.classLoader)
+                }
             }
 
             AIAI_PKG -> {
@@ -190,7 +195,11 @@ class CleanShareModule : XposedModule() {
             method.isAccessible = true
             hook(method).intercept { chain ->
                 val activity = chain.thisObject as? Activity
-                if (activity != null) refreshCrossUserPrefs(activity, remotePrefs)
+                if (activity != null) {
+                    refreshCrossUserPrefs(activity, remotePrefs)
+                    runCatching { PinStore.load(activity) }
+                        .onFailure { log(Log.WARN, TAG, "pin order load failed", it) }
+                }
                 chain.proceed()
                 if (activity != null) CheckboxHook.onChooserCreated(activity)
                 null

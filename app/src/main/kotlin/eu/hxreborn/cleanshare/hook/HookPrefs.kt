@@ -23,6 +23,8 @@ import eu.hxreborn.cleanshare.util.DEFAULT_SCREENSHOT_PATTERN
 
 @Volatile internal var filteredApps: Set<String> = emptySet()
 
+@Volatile internal var pinOrderEnabled: Boolean = false
+
 internal fun isAppFiltered(packageName: String?): Boolean {
     if (packageName == null || filteredApps.isEmpty()) return false
     return when (appFilterMode) {
@@ -42,4 +44,5 @@ internal fun loadHookPrefs(prefs: SharedPreferences) {
             .getOrElse { Regex(DEFAULT_SCREENSHOT_PATTERN) }
     appFilterMode = Prefs.APP_FILTER_MODE.read(prefs)
     filteredApps = Prefs.FILTERED_APPS.read(prefs)
+    pinOrderEnabled = Prefs.PIN_ORDER_ENABLED.read(prefs)
 }

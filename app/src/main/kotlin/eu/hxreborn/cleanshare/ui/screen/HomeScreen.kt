@@ -43,6 +43,7 @@ import androidx.compose.material.icons.outlined.FolderDelete
 import androidx.compose.material.icons.outlined.NearbyOff
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PhonelinkErase
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Tune
@@ -133,6 +134,7 @@ class HomeActions(
     val onDeletionDelayChange: (Int) -> Unit,
     val onShowDeletionToastChange: (Boolean) -> Unit,
     val onScreenshotPatternChange: (String) -> Unit,
+    val onPinOrderEnabledChange: (Boolean) -> Unit,
     val onAppFilterClick: () -> Unit,
     val onThemeModeChange: (ThemeMode) -> Unit,
     val onDynamicColorChange: (Boolean) -> Unit,
@@ -283,7 +285,7 @@ private fun LazyListScope.shareSheetItems(
         title = { Text(stringResource(R.string.section_share_sheet)) },
     )
 
-    val count = 3
+    val count = 4
     switchPreference(
         modifier = Modifier.groupedPreference(surface, shapeForPosition(count, 0)),
         key = "hide_direct_share",
@@ -308,8 +310,20 @@ private fun LazyListScope.shareSheetItems(
 
     item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
 
-    preference(
+    switchPreference(
         modifier = Modifier.groupedPreference(surface, shapeForPosition(count, 2)),
+        key = "pin_order",
+        value = state.pinOrderEnabled,
+        icon = { Icon(Icons.Outlined.PushPin, contentDescription = null) },
+        title = { PreferenceTitle(R.string.pref_pin_order_title) },
+        summary = { Text(stringResource(R.string.pref_pin_order_summary)) },
+        onValueChange = actions.onPinOrderEnabledChange,
+    )
+
+    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+    preference(
+        modifier = Modifier.groupedPreference(surface, shapeForPosition(count, 3)),
         key = "app_filter",
         icon = { Icon(Icons.Outlined.FilterList, contentDescription = null) },
         title = { PreferenceTitle(R.string.pref_app_filter_title) },
